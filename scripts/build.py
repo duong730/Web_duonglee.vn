@@ -1,8 +1,8 @@
 """Dựng trang duonglee.vn thành các tệp tĩnh trong site/.
 
 Chạy: SITE_EMAIL=... python3 scripts/build.py   (cần Pillow và beautifulsoup4)
-  SITE_EMAIL  email hỗ trợ hiện trên trang. Trên GitHub lấy từ biến kho SITE_EMAIL
-              (Settings › Secrets and variables › Actions › Variables).
+  SITE_EMAIL  email hỗ trợ hiện trên trang. Trên Cloudflare Pages lấy từ biến môi trường SITE_EMAIL
+              (Workers & Pages › web-duonglee-vn › Settings › Variables).
 Nguồn:
   import/   nội dung và ảnh lấy từ trang WordPress cũ và App Store (không sửa tay)
   media/    ảnh thêm mới (Đỉnh Bò)
@@ -30,7 +30,7 @@ DOMAIN = "https://duonglee.vn"
 EMAIL = os.environ.get("SITE_EMAIL", "").strip()
 if not EMAIL:
     if os.environ.get("CI"):
-        sys.exit("Thiếu biến SITE_EMAIL: thêm ở Settings › Secrets and variables › Actions › Variables.")
+        sys.exit("Thiếu biến SITE_EMAIL: thêm ở Cloudflare › Workers & Pages › web-duonglee-vn › Settings › Variables.")
     EMAIL = "support@example.com"
     print("Chưa đặt SITE_EMAIL, dùng địa chỉ mẫu để xem thử.")
 YEAR = date.today().year
@@ -657,8 +657,6 @@ def main():
     build_vietnamese()
     build_404()
     redirect("/blog/", "/")
-    (OUT / "CNAME").write_text("duonglee.vn\n")
-    (OUT / ".nojekyll").write_text("")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
     urls = "".join(f"<url><loc>{DOMAIN}{p}</loc></url>" for p in SITEMAP)
     (OUT / "sitemap.xml").write_text(
