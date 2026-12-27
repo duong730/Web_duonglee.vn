@@ -533,6 +533,10 @@ POLICIES = [
 ]
 
 
+# chính sách viết lại trong src/pages/, thay cho bản lấy từ WordPress: slug → dòng ngày cập nhật
+REWRITTEN = {"finding-animals-privacy-policy": "Last updated December 28, 2026"}
+
+
 def doc_layout(a, title, meta, content, lang="en", eyebrow=None, aside_extra=""):
     home = "Trang chủ" if lang == "vi" else "Home"
     contact = "Liên hệ" if lang == "vi" else "Questions?"
@@ -565,7 +569,10 @@ def doc_layout(a, title, meta, content, lang="en", eyebrow=None, aside_extra="")
 def build_policies():
     for slug, app_id in POLICIES:
         a = BY_ID[app_id]
-        content, meta = clean_policy((IMP / f"page-{slug}.html").read_text(encoding="utf-8"))
+        if slug in REWRITTEN:
+            content, meta = fragment(f"{slug}.html"), REWRITTEN[slug]
+        else:
+            content, meta = clean_policy((IMP / f"page-{slug}.html").read_text(encoding="utf-8"))
         body = doc_layout(a, "Privacy Policy", meta, content)
         page(f"/{slug}/", f"{a['name']} · Privacy Policy", body,
              desc=f"Privacy policy for {a['name']} by Duong Le.", image_url=a["icon_img"][0])
