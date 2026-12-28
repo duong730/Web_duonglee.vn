@@ -60,14 +60,18 @@ def img_tag(info, alt, cls="", eager=False):
 # ---------------------------------------------------------------- dữ liệu các app
 
 AS = "https://apps.apple.com"
+GP = "https://play.google.com/store/apps/details?id="
 APPS = [
     {
         "id": "number-defense", "kind": "game", "label": "Number Defense",
         "name": "Number Defense: Find & Destroy", "tint": "#E4572E",
         "icon": "import/appstore/icon-6752948624.png",
-        "meta": "Puzzle game · iPhone & iPad · Ages 9+",
+        "meta": "Puzzle game · iOS & Android · Ages 9+",
         "desc": "Find the numbers from 1 to 100 in the right order while viruses attack your board.",
-        "links": [("App Store", f"{AS}/us/app/number-defense-find-destroy/id6752948624")],
+        "links": [
+            ("App Store", f"{AS}/us/app/number-defense-find-destroy/id6752948624"),
+            ("Google Play", f"{GP}duongle.finding1002d"),
+        ],
         "policy": "/number-defense-find-destroy-privacy-policy/",
         "shots": [f"import/images/2025-09-iphone6.500{n:02d}.png" for n in (0, 2, 3, 4, 6, 7, 8, 9, 10)],
         "orient": "portrait",
@@ -76,9 +80,12 @@ APPS = [
         "id": "finding-animals", "kind": "game", "label": "Finding Animals",
         "name": "Finding Animals", "tint": "#2F8FE0",
         "icon": "import/appstore/icon-1635711570.png",
-        "meta": "Learning game for kids · iPhone & iPad · Ages 4+",
+        "meta": "Learning game for kids · iOS & Android · Ages 4+",
         "desc": "Search for 72 kinds of animals and insects around the world, hear their sounds and count them.",
-        "links": [("App Store", f"{AS}/vn/app/learning-game-for-kid-animal/id1635711570")],
+        "links": [
+            ("App Store", f"{AS}/vn/app/learning-game-for-kid-animal/id1635711570"),
+            ("Google Play", f"{GP}com.duongle.findinganimal"),
+        ],
         "policy": "/finding-animals-privacy-policy/",
         "shots": sorted(str(p.relative_to(ROOT)) for p in (IMP / "images").glob("2022-07-*.jpg")),
         "orient": "landscape",
@@ -98,11 +105,13 @@ APPS = [
     {
         "id": "dinh-bo", "kind": "app", "label": "Đỉnh Bò",
         "name": "Đỉnh Bò - Quản lý quán", "sub": "Quản lý nhà hàng, kho, lãi lỗ", "tint": "#8E1F1F",
-        "badge": "Coming soon",
         "icon": "media/dinh-bo/icon.png",
-        "meta": "Restaurant management · iPhone & iPad · In Vietnamese",
+        "meta": "Restaurant management · iOS & Android · In Vietnamese",
         "desc": "Inventory, recipes, sales and profit & loss for restaurant owners, with cooking courses inside the app.",
-        "links": [],
+        "links": [
+            ("App Store", f"{AS}/vn/app/%C4%91%E1%BB%89nh-b%C3%B2-qu%E1%BA%A3n-l%C3%BD-qu%C3%A1n/id6832278792"),
+            ("Google Play", f"{GP}com.duongle.dinhbo"),
+        ],
         "page": "/dinh-bo/",
         "policy": "/dinh-bo-privacy-policy/",
         "support": "/dinh-bo-support/",
@@ -118,7 +127,7 @@ APPS = [
         "desc": "Set up an altar, offer incense, read prayers and chant sutras on your phone.",
         "links": [
             ("App Store", f"{AS}/us/app/tu-t%E1%BA%A1i-gia-ch%C3%B9a-online/id6443436301"),
-            ("Google Play", "https://play.google.com/store/apps/details?id=com.duongle.dichuaonline"),
+            ("Google Play", f"{GP}com.duongle.dichuaonline"),
         ],
         "page": "/tu-tai-gia-chua-online/",
         "policy": "/online-pagoda-privacy-policy/",
@@ -607,7 +616,9 @@ def build_vietnamese():
 
     bo = BY_ID["dinh-bo"]
     body = fragment("dinh-bo.html", shelf=shelf(bo, "Ảnh màn hình Đỉnh Bò", eager=True),
-                    icon=img_tag(bo["icon_img"], "Biểu tượng Đỉnh Bò", "panel-icon", eager=True))
+                    icon=img_tag(bo["icon_img"], "Biểu tượng Đỉnh Bò", "panel-icon", eager=True),
+                    stores="".join(f'<a class="btn btn-light" href="{u}" rel="noopener">{l}<span aria-hidden="true">↗</span></a>'
+                                   for l, u in bo["links"]))
     page("/dinh-bo/", "Đỉnh Bò - Quản lý quán: quản lý nhà hàng, kho, lãi lỗ", body, lang="vi", body_class="theme-dinhbo",
          desc="App Đỉnh Bò - Quản lý quán: nhập hàng, tồn kho, công thức món, bán hàng và lãi lỗ cho chủ quán ăn. "
          "Có khóa học nấu lẩu và nước chấm.",
