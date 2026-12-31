@@ -543,7 +543,10 @@ POLICIES = [
 
 
 # chính sách viết lại trong src/pages/, thay cho bản lấy từ WordPress: slug → dòng ngày cập nhật
-REWRITTEN = {"finding-animals-privacy-policy": "Last updated December 28, 2026"}
+REWRITTEN = {
+    "finding-animals-privacy-policy": "Last updated December 28, 2026",
+    "do-vui-bat-chu-hoi-ngu-hai-nao-privacy-policy": "Last updated December 31, 2026",
+}
 
 
 def doc_layout(a, title, meta, content, lang="en", eyebrow=None, aside_extra=""):
